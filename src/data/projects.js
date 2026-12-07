@@ -746,7 +746,7 @@ export const projects = [
     role: 'Independent student researcher',
     medium: ['XGBoost', 'Logistic regression', 'Fairness metrics'],
     cover: 'research/ped-poster',
-    reader: [{ title: 'Read the paper', dir: 'research/paper-ped', count: 48, note: 'All 48 pages. Select a page to read it, then zoom and move around it.' }],
+    reader: [{ title: 'Read the paper', dir: 'research/paper-ped', count: 48, note: 'All 48 pages are below. Scroll to read, or use the bar to zoom or download the PDF.', pdf: '/docs/pediatric-diabetes-fairness-paper.pdf' }],
     links: [
       { label: 'Read the paper (PDF)', href: '/docs/pediatric-diabetes-fairness-paper.pdf' },
       { label: 'See the poster (PDF)', href: '/docs/pediatric-diabetes-fairness-poster.pdf' },
@@ -782,7 +782,7 @@ export const projects = [
     links: [{ label: 'Read the paper (PDF)', href: '/docs/energy-drinks-gastric-acid-paper.pdf' }],
     cover: 'research/energy-paper-abstract',
     coverFit: 'contain',
-    reader: [{ title: 'Read the paper', dir: 'research/paper-energy', count: 18, note: 'All 18 pages. Select a page to read it, then zoom and move around it.' }],
+    reader: [{ title: 'Read the paper', dir: 'research/paper-energy', count: 18, note: 'All 18 pages are below. Scroll to read, or use the bar to zoom or download the PDF.', pdf: '/docs/energy-drinks-gastric-acid-paper.pdf' }],
     images: [
       { key: 'research/energy-paper-title', caption: 'The title page of the paper.', doc: true },
       { key: 'research/energy-paper-abstract', caption: 'The abstract of the paper.', doc: true },

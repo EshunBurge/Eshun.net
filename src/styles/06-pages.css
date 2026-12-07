@@ -364,3 +364,25 @@ a[data-viewer]:not(.ticket):hover::after, a[data-viewer]:not(.ticket):focus-visi
 /* photo collections: bigger pictures, two across, so nothing needs opening to be seen */
 .photos--set { columns: 2; }
 @media (max-width: 760px) { .photos--set { columns: 1; } }
+
+/* ── Document viewer: a grey bar over every page of a paper or booklet ── */
+.docv { border-radius: var(--radius); overflow: hidden; background: #55585d; box-shadow: 0 24px 48px -26px rgba(20, 18, 30, .55), 0 0 0 1px var(--line); }
+.docv__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px clamp(14px, 2.4vw, 22px); background: #3b3d42; color: #f1f1f3; border-bottom: 1px solid rgba(0, 0, 0, .35); }
+.docv__title { flex: 1 1 220px; min-width: 0; font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+.docv__page { font-size: 1rem; font-weight: 600; color: #d6d7db; white-space: nowrap; }
+.docv__tools, .docv__links { display: inline-flex; align-items: center; gap: 8px; }
+.docv__tools[hidden] { display: none; }
+.docv__zoom { min-width: 3.4em; text-align: center; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.docv__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px; background: rgba(255, 255, 255, .08); color: #fff; font: 600 1rem/1 inherit; text-decoration: none; cursor: pointer; transition: background var(--t-fast, .2s); }
+.docv__btn:hover { background: rgba(255, 255, 255, .2); }
+.docv__btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.docv__btn--sq { width: 40px; padding: 0; font-size: 1.25rem; }
+.docv .docv__scroll { border-radius: 0; box-shadow: none; background: #55585d; scrollbar-color: #9a9da3 #3b3d42; max-height: min(78vh, 900px); }
+.docv .reader, .docv .pagebox__in { justify-items: center; }
+.docv .reader__pg, .docv .pagebox__pg { width: var(--docv-w, min(100%, 860px)); max-width: none; flex: none; }
+.docv .pagebox--narrow .pagebox__pg { width: var(--docv-w, min(100%, 520px)); }
+.docv.is-zoomed .docv__scroll { justify-items: start; overflow-x: auto; }
+.docv.is-zoomed .reader__pg, .docv.is-zoomed .pagebox__pg { margin-inline: auto; }
+.docv a[data-viewer]::after { display: none; }
+.docv .reader__a, .docv .pagebox__a { cursor: default; }
+.pagebox--narrow .docv .pagebox__pg { width: var(--docv-w, min(100%, 520px)); }

@@ -268,17 +268,34 @@ function gallery(ctx, p) {
   </section>`;
 }
 
-/** A paper, page by page: every page opens in the viewer, where it can be zoomed and read. */
+/** The grey bar over a paper or booklet: its name, the page you are on, zoom, and (when there is a PDF) Download and Open. */
+function docBar(ctx, { title, count, pdf = '' }) {
+  return html`<div class="docv__bar">
+    <span class="docv__title">${title}</span>
+    <span class="docv__page" data-docv-page data-total="${count}">${count} pages</span>
+    <span class="docv__tools" data-docv-tools hidden>
+      <button type="button" class="docv__btn docv__btn--sq" data-docv-out aria-label="Zoom out">−</button>
+      <span class="docv__zoom" data-docv-zoom aria-live="polite">100%</span>
+      <button type="button" class="docv__btn docv__btn--sq" data-docv-in aria-label="Zoom in">+</button>
+    </span>
+    ${pdf ? html`<span class="docv__links"><a class="docv__btn" href="${ctx.url(pdf)}" download>Download</a><a class="docv__btn" href="${ctx.url(pdf)}" target="_blank" rel="noopener">Open PDF</a></span>` : ''}
+  </div>`;
+}
+
+/** A paper, page by page: every page is on the page, under a bar with zoom, Download and Open. */
 function reader(ctx, p) {
   if (!p.reader?.length) return '';
   // (the private preview holds a limited number of files, so it shows the first pages at a smaller size)
   return p.reader.map((r0) => { const r = ctx.preview ? { ...r0, count: Math.min(r0.count, 8), note: `${r0.note} This preview shows the first 8 pages.` } : r0; return html`<section class="section proj__reader" aria-labelledby="reader-title-${r.count}">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="reader-title-${r.count}">${r.title}</h2><p class="sec-head__note">${r.note}</p></div>
-      <ol class="reader" tabindex="0" role="region" aria-label="${r.title}: scroll to read">${Array.from({ length: r.count }, (_, i) => {
+      <div class="docv" data-docv>
+      ${docBar(ctx, { title: p.title, count: r.count, pdf: r.pdf })}
+      <ol class="reader docv__scroll" tabindex="0" role="region" aria-label="${r.title}: scroll to read">${Array.from({ length: r.count }, (_, i) => {
         const key = `${r.dir}/p-${String(i + 1).padStart(2, '0')}`;
-        return html`<li class="reader__pg"><a class="reader__a" href="${ctx.src(key, 1600)}" data-viewer="${p.slug}-paper" data-title="${p.title}, page ${i + 1} of ${r.count}">${ctx.img(key, { alt: `${p.title}, page ${i + 1}`, sizes: '(max-width: 760px) 92vw, 860px' })}<span class="reader__n">${i + 1}</span></a></li>`;
+        return html`<li class="reader__pg"><a class="reader__a" href="${ctx.src(key, 1600)}" data-viewer="${p.slug}-paper" target="_blank" rel="noopener" data-title="${p.title}, page ${i + 1} of ${r.count}">${ctx.img(key, { alt: `${p.title}, page ${i + 1}`, sizes: '(max-width: 760px) 92vw, 860px' })}</a></li>`;
       })}</ol>
+      </div>
     </div>
   </section>`; });
 }
@@ -297,10 +314,13 @@ function piece(ctx, p, pc) {
     const wide = pages.some((pg) => ctx.ratio(pg.key) > 1);
     const list = ctx.preview ? pages.slice(0, 8) : pages;
     return html`<figure class="piece pagebox${wide ? '' : ' pagebox--narrow'} flow__full">
-    <div class="pagebox__in" tabindex="0" role="region" aria-label="${pc.name}: scroll to read">${list.map((pg) => {
+    <div class="docv" data-docv>
+    ${docBar(ctx, { title: pc.name, count: list.length })}
+    <div class="pagebox__in docv__scroll" tabindex="0" role="region" aria-label="${pc.name}: scroll to read">${list.map((pg) => {
       const label = pg.label ? `${pc.name}, ${pg.label}` : pc.name;
       return html`<div class="pagebox__pg"><a class="pagebox__a" href="${ctx.src(pg.key, 2400)}" data-viewer="${p.slug}" target="_blank" rel="noopener" data-title="${label}">${ctx.img(pg.key, { alt: label, sizes: '(max-width: 760px) 92vw, 860px' })}</a></div>`;
     })}</div>
+    </div>
     <figcaption><span class="piece__name">${pc.name}</span>${pc.note ? html` <span class="piece__note">${pc.note}</span>` : ''}</figcaption>
   </figure>`;
   }

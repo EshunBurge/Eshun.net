@@ -8,6 +8,7 @@ const features = [
   ['[data-board]', () => import('./modules/board.js')],
   ['[data-ticket]', () => import('./modules/tickets.js')],
   ['.subnav', () => import('./modules/subnav.js')],
+  ['[data-docv]', () => import('./modules/docviewer.js')],
   ['[data-contact-form]', () => import('./modules/contact.js')],
 ];
 
