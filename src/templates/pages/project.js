@@ -168,12 +168,12 @@ function demo(ctx, p) {
 function browser(ctx, p, im, sizes, { priority = false } = {}) {
   return html`<div class="browser${p.frame === 'plain' ? ' browser--plain' : ''}">
     <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">${p.url || p.title}</span></div>
-    <a class="browser__shot" href="${ctx.src(im.key, 2400)}" data-viewer="${p.slug}" data-title="${im.caption}">${ctx.img(im.key, { alt: im.caption, sizes, priority })}</a>
+    <a class="browser__shot" href="${ctx.src(im.key, 2400)}" data-viewer="${p.slug}" target="_blank" rel="noopener" data-title="${im.caption}">${ctx.img(im.key, { alt: im.caption, sizes, priority })}</a>
   </div>`;
 }
 
 function phoneFrame(ctx, p, im, sizes, cls = '') {
-  return html`<a class="phone${cls ? ` ${cls}` : ''}" href="${ctx.src(im.key, 2400)}" data-viewer="${p.slug}" data-title="${im.caption}">${ctx.img(im.key, { alt: im.caption, sizes })}</a>`;
+  return html`<a class="phone${cls ? ` ${cls}` : ''}" href="${ctx.src(im.key, 2400)}" data-viewer="${p.slug}" target="_blank" rel="noopener" data-title="${im.caption}">${ctx.img(im.key, { alt: im.caption, sizes })}</a>`;
 }
 
 /** Which pictures the main picture uses: the first screen, the first phone screen, or — when
@@ -217,7 +217,7 @@ function mainPicture(ctx, p) {
   if (first) {
     return html`<div class="stage">
       <div class="wrap"><figure class="stage__fig stage__fig--photo">
-        <a class="stage__photo" href="${ctx.src(first.key, 2400)}" data-viewer="${p.slug}" data-title="${first.caption}">${ctx.img(first.key, { alt: first.caption, sizes: '(max-width: 1440px) 92vw, 1200px', priority: true })}</a>
+        <a class="stage__photo" href="${ctx.src(first.key, 2400)}" data-viewer="${p.slug}" target="_blank" rel="noopener" data-title="${first.caption}">${ctx.img(first.key, { alt: first.caption, sizes: '(max-width: 1440px) 92vw, 1200px', priority: true })}</a>
         <figcaption>${first.caption}</figcaption>
       </figure></div>
     </div>`;
@@ -299,7 +299,7 @@ function piece(ctx, p, pc) {
     return html`<figure class="piece pagebox${wide ? '' : ' pagebox--narrow'} flow__full">
     <div class="pagebox__in" tabindex="0" role="region" aria-label="${pc.name}: scroll to read">${list.map((pg) => {
       const label = pg.label ? `${pc.name}, ${pg.label}` : pc.name;
-      return html`<div class="pagebox__pg"><a class="pagebox__a" href="${ctx.src(pg.key, 2400)}" data-viewer="${p.slug}" data-title="${label}">${ctx.img(pg.key, { alt: label, sizes: '(max-width: 760px) 92vw, 860px' })}</a></div>`;
+      return html`<div class="pagebox__pg"><a class="pagebox__a" href="${ctx.src(pg.key, 2400)}" data-viewer="${p.slug}" target="_blank" rel="noopener" data-title="${label}">${ctx.img(pg.key, { alt: label, sizes: '(max-width: 760px) 92vw, 860px' })}</a></div>`;
     })}</div>
     <figcaption><span class="piece__name">${pc.name}</span>${pc.note ? html` <span class="piece__note">${pc.note}</span>` : ''}</figcaption>
   </figure>`;
@@ -307,7 +307,7 @@ function piece(ctx, p, pc) {
   return html`<figure class="piece${pc.booklet ? ' piece--booklet' : ''}${pc.back ? ' piece--two' : ''}${full ? ' flow__full' : ''}" style="--r:${r.toFixed(3)};--n:${pages.length}">
     <div class="piece__imgs">${pages.map((pg) => {
       const label = pg.label ? `${pc.name}, ${pg.label}` : pc.name;
-      return html`<a class="piece__a" href="${ctx.src(pg.key, 2400)}" data-viewer="${p.slug}" data-title="${label}">${ctx.img(pg.key, { alt: label, sizes: pc.booklet ? '(max-width: 760px) 44vw, 22vw' : full ? '(max-width: 1440px) 92vw, 1200px' : '(max-width: 760px) 92vw, 46vw' })}</a>`;
+      return html`<a class="piece__a" href="${ctx.src(pg.key, 2400)}" data-viewer="${p.slug}" target="_blank" rel="noopener" data-title="${label}">${ctx.img(pg.key, { alt: label, sizes: pc.booklet ? '(max-width: 760px) 44vw, 22vw' : full ? '(max-width: 1440px) 92vw, 1200px' : '(max-width: 760px) 92vw, 46vw' })}</a>`;
     })}</div>
   </figure>`;
 }

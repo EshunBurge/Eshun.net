@@ -145,6 +145,8 @@ export const awards = [
   { year: 2026, title: '1st Place, Sunbeam Tampa Hackathon', org: 'Hack Club — In Another Life', level: 'Hackathon', href: '/in-another-life/' },
   { year: 2026, title: '1st Place, Promotional Design', org: 'Technology Student Association', level: 'State' },
   { year: 2026, title: '1st Place, Promotional Design', org: 'Technology Student Association', level: 'Regional' },
+  { year: 2026, title: '2nd Place, Promotional Design', org: 'Technology Student Association', level: 'Regional' },
+  { year: 2026, title: '2nd Place, Webmaster', org: 'Technology Student Association', level: 'Regional' },
   { year: 2026, title: '2nd Place, Webmaster', org: 'Technology Student Association — Visit Shark Tooth Bay', level: 'State', href: '/visit-shark-tooth-bay/' },
   { year: 2025, title: '1st Place, Tech Bowl', org: 'Technology Student Association', level: 'State' },
   { year: 2025, title: '1st Place, Promotional Design', org: 'Technology Student Association', level: 'Regional' },

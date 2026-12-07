@@ -349,3 +349,18 @@
 .pagebox { display: grid; gap: 12px; }
 .pagebox--narrow .pagebox__pg { width: min(100%, 520px); }
 .proj__reader .sec-head { margin-bottom: var(--sp-4); }
+
+/* ── Pictures open full size in their own tab (no pop-up viewer) ────── */
+a[data-viewer]:not(.ticket) { position: relative; }
+a[data-viewer]:not(.ticket)::after {
+  content: 'Full size ↗'; position: absolute; right: 10px; bottom: 10px; z-index: 2;
+  padding: 7px 12px; border-radius: 999px; background: rgba(24, 24, 27, .82); color: #fff;
+  font: 600 1rem/1 var(--font-body, system-ui, sans-serif); letter-spacing: .01em;
+  opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast, .2s), transform var(--t-fast, .2s); pointer-events: none;
+}
+a[data-viewer]:not(.ticket):hover::after, a[data-viewer]:not(.ticket):focus-visible::after { opacity: 1; transform: none; }
+@media (hover: none) { a[data-viewer]:not(.ticket)::after { opacity: 1; transform: none; } }
+.phone[data-viewer]::after, .piece__a[data-viewer]::after { font-size: 1rem; right: 6px; bottom: 6px; padding: 6px 10px; }
+/* photo collections: bigger pictures, two across, so nothing needs opening to be seen */
+.photos--set { columns: 2; }
+@media (max-width: 760px) { .photos--set { columns: 1; } }

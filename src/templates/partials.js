@@ -119,7 +119,7 @@ export function ticket(ctx, { href = '', scene = '', img = null, name, count, la
       <span class="ticket__punch" aria-hidden="true"></span>
     </span>`;
   if (tag !== 'a') return html`<div class="ticket ticket--still" data-ticket="${id || scene}"${here ? raw(' data-here') : ''}>${art}${stub}</div>`;
-  return html`<a class="ticket" href="${href}" data-ticket="${id || scene}"${viewer ? html` data-viewer="${viewer}" data-title="${title}"` : ''}${deck ? html` data-deck="${deck}"` : ''}>${art}${stub}</a>`;
+  return html`<a class="ticket" href="${href}" data-ticket="${id || scene}"${viewer ? html` data-viewer="${viewer}" target="_blank" rel="noopener" data-title="${title}"` : ''}${deck ? html` data-deck="${deck}"` : ''}>${art}${stub}</a>`;
 }
 
 /** How much a kind of work holds, for its ticket. */
@@ -259,7 +259,7 @@ export function pager(ctx, items, href, label = 'More projects') {
 export function figure(ctx, key, { caption = '', sizes = '100vw', cls = '', viewer = '', alt = '', title = '', style = '' } = {}) {
   const im = ctx.img(key, { sizes, alt: alt || caption });
   const inner = viewer
-    ? html`<a class="fig__a" href="${ctx.src(key, 2400)}" data-viewer="${viewer}" data-title="${title || caption}">${im}</a>`
+    ? html`<a class="fig__a" href="${ctx.src(key, 2400)}" data-viewer="${viewer}" target="_blank" rel="noopener" data-title="${title || caption}">${im}</a>`
     : im;
   return html`<figure class="fig${cls ? ` ${cls}` : ''}"${style ? html` style="${style}"` : ''}>${inner}</figure>`;
 }

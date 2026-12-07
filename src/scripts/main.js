@@ -1,6 +1,5 @@
 // main.js — every page loads this. Page features load only where they're used.
 import { initMenu, initFilters, initEmail, initDemos } from './core/basics.js';
-import { initViewer } from './core/viewer.js';
 import { initRail, initEnd, initExpress, initNight, hello } from './core/line.js';
 
 const features = [
@@ -22,7 +21,6 @@ function boot() {
   safe(initEmail);
   safe(initFilters);
   safe(initDemos);
-  safe(initViewer);
   safe(initRail);
   safe(initEnd);
   safe(initExpress);

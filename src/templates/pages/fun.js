@@ -48,7 +48,7 @@ export function collectionTickets(ctx, list = setsShown(), { mystery = true } = 
 function photo(ctx, f, group, sizes) {
   const where = placeLine(f);
   return html`<figure class="photo">
-    <a class="photo__a" href="${ctx.src(f.key, 2400)}" data-viewer="${group}" data-title="${where || f.subject}">${ctx.img(f.key, { alt: where ? `${f.subject}. ${where}.` : `${f.subject}.`, sizes })}</a>
+    <a class="photo__a" href="${ctx.src(f.key, 2400)}" data-viewer="${group}" target="_blank" rel="noopener" data-title="${where || f.subject}">${ctx.img(f.key, { alt: where ? `${f.subject}. ${where}.` : `${f.subject}.`, sizes })}</a>
   </figure>`;
 }
 
