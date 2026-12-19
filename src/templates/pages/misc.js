@@ -3,6 +3,7 @@ import { html, raw } from '../lib.js';
 import { layout } from '../layout.js';
 import { pageHead, pass, arrow, platformOf, city, board, countOf, categoryById } from '../partials.js';
 import { site, nav, channels, linkGroups } from '../../data/site.js';
+import { stations } from '../../data/stations.js';
 
 /* ── Contact ───────────────────────────────────────────────────────── */
 export function contact(ctx) {
@@ -117,22 +118,39 @@ function whatsThere(id) {
 
 export function notFound(ctx) {
   return layout(ctx, {
-    title: 'Page not found',
+    title: 'Station closed',
     page: 'notfound',
     noindex: true,
-    body: html`${pageHead(ctx, {
-      label: 'Error 404 · Not in service',
-      title: 'Wrong platform',
-      intro: 'This train doesn’t stop here. The page may have moved when the site was rebuilt. Every stop on the line is below.',
-      ticket: { scene: 'mystery', id: 'nf', name: 'Not in service', count: 'Every stop is below', label: 'Platform ?' },
-    })}
-    <section class="section section--first" aria-labelledby="dep-title">
-      <div class="wrap">
-        <div class="sec-head"><h2 class="sec-title" id="dep-title">Departures</h2></div>
-        <ol class="departures">
-          ${nav.map((n, i) => html`<li><a class="departures__a" href="${ctx.url(n.href)}"><span class="departures__plat">Platform ${i + 1}</span><span class="departures__to">${n.label}</span><span class="departures__what">${whatsThere(n.id)}</span>${arrow()}</a></li>`)}
-        </ol>
-      </div>
-    </section>`,
+    footerCta: false,
+    body: html`<section class="closed tone-dark" aria-labelledby="nf-title">
+  <div class="wrap">
+    <h1 class="closed__sign" id="nf-title"><small>Error 404 · E Line Transit</small>Station closed</h1>
+    <p class="closed__x">There is no station at this address. The page may have moved when the site was rebuilt. Every open station on the line is below.</p>
+    <ol class="closed__grid">${stations.map((s) => html`<li><a href="${ctx.url(s.href)}" style="--ac:${s.accent};--on:${s.onAccent}"><span class="mapov__n" aria-hidden="true">${s.n}</span><span><b>${s.name}</b><br>${s.page}</span></a></li>`)}</ol>
+  </div>
+</section>`,
+  });
+}
+
+/** Platform 00: the spray wall, unlocked by stamping every station (open to anyone who finds it). */
+export function platform00(ctx) {
+  return layout(ctx, {
+    title: 'Platform 00',
+    description: 'A hidden platform on the E Line: a spray wall to draw on.',
+    page: 'platform00',
+    noindex: true,
+    footerCta: false,
+    body: html`<section class="p00 tone-dark" aria-labelledby="p00-title">
+  <div class="p00__wall" aria-hidden="true"></div>
+  <div class="wrap p00__in">
+    <h1 class="p00__title" id="p00-title">Platform 00</h1>
+    <p>You found the hidden platform. The wall is yours: draw with the mouse, a finger or a pen. Nothing is saved.</p>
+    <div class="p00__colors" role="group" aria-label="Paint colour">
+      ${['#FF572B', '#F5C842', '#2854E8', '#FF76AE', '#24745C', '#F2EBD9'].map((c, i) => html`<button type="button" data-paint="${c}" style="background:${c}" aria-label="Paint colour ${i + 1}" aria-pressed="${i === 0 ? 'true' : 'false'}"></button>`)}
+    </div>
+    <canvas class="p00__canvas" data-spray width="1200" height="600" role="img" aria-label="A blank spray wall to draw on"></canvas>
+    <p><button class="p00__can" type="button" data-spray-clear>Wipe the wall</button></p>
+  </div>
+</section>`,
   });
 }

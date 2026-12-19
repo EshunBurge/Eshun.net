@@ -7,7 +7,7 @@ import project from './pages/project.js';
 import about from './pages/about.js';
 import tesh from './pages/tesh.js';
 import { fun, photoSet } from './pages/fun.js';
-import { contact, links, demo, notFound } from './pages/misc.js';
+import { contact, links, demo, notFound, platform00 } from './pages/misc.js';
 import { projects } from '../data/projects.js';
 import { sets } from '../data/photos.js';
 
@@ -21,6 +21,7 @@ export const routes = [
   { path: '/links/', render: links },
   { path: '/contact/', render: contact },
   { path: '/tesh/', render: tesh },
+  { path: '/platform-00/', render: platform00, noindex: true },
   ...projects.filter((p) => p.layout).map((p) => ({ path: `/${p.slug}/`, render: project(p) })),
   ...sets.map((s) => ({ path: `/photography-${s.id}/`, render: photoSet(s) })),
   // live demos from the original site, at the same (sic) URLs so existing links keep working

@@ -5,7 +5,7 @@
 import { html, raw } from '../lib.js';
 import { layout } from '../layout.js';
 import { projectCard, categoryTiles, secHead, btn, ticket, arrow, board, city, figure } from '../partials.js';
-import { bigTrain } from '../line-art.js';
+import { routeMarker, stationScene } from '../eline/art.js';
 import { stats } from '../../data/site.js';
 import { projectBySlug } from '../../data/projects.js';
 import { roles, organisations, awards } from '../../data/archive.js';
@@ -47,24 +47,22 @@ export default function home(ctx) {
   const stops = setsShown().slice(0, 3);
 
   const body = html`
-<section class="hero tone-dark" aria-labelledby="hero-title">
-  <div class="hero__stars" aria-hidden="true"></div>
-  ${city('hero__city')}
-  <div class="wrap hero__text">
-    <h1 class="hero__title" id="hero-title">Eshun Burge</h1>
-    <p class="hero__tagline">Engineering digital experiences.</p>
-    <p class="hero__actions">
-      <a class="btn btn--pink" href="#work">See my work ${arrow('down')}</a>
-      <a class="btn" href="${ctx.url('/about/')}">About me ${arrow()}</a>
-    </p>
-  </div>
-  <div class="hero__scene">
-    <div class="guideway" aria-hidden="true"></div>
-    <div class="hero__platform" aria-hidden="true"></div>
-    <div class="bigtrain" data-train aria-hidden="true">
-      <div class="bigtrain__move"><div class="bigtrain__pool"></div><div class="bigtrain__glow"></div>${raw(bigTrain())}<div class="bigtrain__stripe"><i></i></div><div class="bigtrain__beam"></div><div class="bigtrain__spot"></div></div>
+<section class="hero hero--eline tone-dark" aria-labelledby="hero-title" data-eline-hero>
+  <div class="eh__scene eh__scene--w" aria-hidden="true">${stationScene({ id: 'cs' })}</div>
+  <div class="eh__scene eh__scene--p" aria-hidden="true">${stationScene({ portrait: true, id: 'cp' })}</div>
+  <div class="eh__lane" data-hero-train aria-hidden="true"></div>
+  <h1 class="visually-hidden" id="hero-title">Eshun Burge</h1>
+  <div class="wrap eh__wrap">
+    <div class="tsign">
+      <p class="tsign__line"><span class="tsign__marker" aria-hidden="true">${routeMarker({ size: 30 })}</span><span>E Line · Central Station · Platform 1</span></p>
+      <p class="tsign__tag">Engineering Digital Experiences.</p>
+      <p class="tsign__acts">
+        <button class="tsign__btn tsign__btn--a" type="button" data-map-open><span aria-hidden="true">←</span> Explore the line</button>
+        <a class="tsign__btn tsign__btn--b" href="#work">View my work <span aria-hidden="true">→</span></a>
+      </p>
     </div>
   </div>
+  <button class="eh__skip" type="button" data-intro-skip>Skip intro</button>
 </section>
 
 <section class="stats" aria-label="At a glance">

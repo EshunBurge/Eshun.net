@@ -3,6 +3,7 @@
 import { html, raw, arrow } from './lib.js';
 import { site, nav, channels } from '../data/site.js';
 import { miniTrainSvg } from './tickets.js';
+import { elineHeader, elineOverlays, stationOf } from './eline/chrome.js';
 
 const FONTS = ['fonts/archivo.woff2'];
 
@@ -11,6 +12,7 @@ const FONTS = ['fonts/archivo.woff2'];
 // site (a preview, an embed) puts the previous page's scroll position back. It lets go as soon
 // as the reader scrolls, taps, clicks or types, and a few seconds after the page has loaded.
 const INLINE = `(function(){var d=document.documentElement;d.classList.add('js');
+try{var ls=localStorage;if(ls.getItem('eline.express')==='1')d.classList.add('is-express');else if(d.dataset.page==='home'&&!ls.getItem('eline.seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('is-intro')}catch(e){}
 try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type!=='navigate')return}catch(e){}
 var end=Date.now()+4000,off=false,ev=['wheel','touchstart','keydown','pointerdown','mousedown'];
 function stop(){if(off)return;off=true;ev.forEach(function(t){removeEventListener(t,stop,true)});removeEventListener('scroll',fix)}
@@ -44,7 +46,7 @@ export function layout(ctx, o) {
   const og = ctx.info(ogImage) ? site.url + '/img/' + ogImage + '-1600.webp' : '';
 
   return html`<!doctype html>
-<html lang="en" data-page="${page}">
+<html lang="en" data-page="${page}" data-station="${stationOf(current)?.id || 'home'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -61,7 +63,7 @@ ${noindex ? raw('<meta name="robots" content="noindex">') : ''}
 <meta property="og:url" content="${canonicalUrl}">
 <meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${ctx.asset('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${ctx.asset('favicon.svg')}" type="image/svg+xml" data-favicon>
 <link rel="icon" href="${ctx.asset('favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${ctx.asset('apple-touch-icon.png')}">
 ${FONTS.map((f) => html`<link rel="preload" href="${ctx.asset(f)}" as="font" type="font/woff2" crossorigin>`)}
@@ -72,11 +74,12 @@ ${headExtra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${header(ctx, current)}
+${elineHeader(ctx, current, { documents: documents() })}
 <main id="main" tabindex="-1">
 ${body}
 </main>
 ${footer(ctx, current, footerCta)}
+${elineOverlays(ctx, current)}
 </body>
 </html>
 `;
