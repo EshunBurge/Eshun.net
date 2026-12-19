@@ -117,7 +117,7 @@ ${pageHead(ctx, {
 <section class="section section--first" aria-label="Photos">
   <div class="wrap">
     ${fs.length
-      ? html`<div class="photos photos--set">${fs.map((f) => photo(ctx, f, s.id, '(max-width: 560px) 92vw, (max-width: 960px) 46vw, 31vw'))}</div>`
+      ? html`<div class="photos photos--set">${fs.map((f) => photo(ctx, f, s.id, '(max-width: 520px) 48vw, (max-width: 960px) 32vw, (max-width: 1400px) 24vw, 20vw'))}</div>`
       : html`<div class="soon"><p class="soon__text">Photos from this collection are coming soon. In the meantime, more of my photography is on Instagram and VSCO.</p>${followLinks(ctx)}</div>`}
     ${nextStops(ctx, setsShown().map((x) => ({ href: setHref(x), img: setArt(ctx, x), scene: x.id, id: x.id, name: x.name, count: countLine(framesIn(x).length), start: stopOf(x) })), setHref(s), { href: `${cat.href}#collections`, scene: 'line', id: 'all', img: raw('<span class="mystery-q mystery-q--word" aria-hidden="true">All</span>'), name: 'Every stop', count: `All ${openSets.length} collections`, label: 'All stops' })}
   </div>
